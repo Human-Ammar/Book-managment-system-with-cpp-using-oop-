@@ -1,0 +1,4 @@
+/home/Ammar/bookshop/build/CMakeFiles/bookshop.dir
+/home/Ammar/bookshop/build/CMakeFiles/bookshop_gui.dir
+/home/Ammar/bookshop/build/CMakeFiles/edit_cache.dir
+/home/Ammar/bookshop/build/CMakeFiles/rebuild_cache.dir

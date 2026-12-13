@@ -1,0 +1,5 @@
+set(__QT_DEPLOY_TARGETS "bookshop;bookshop_gui")
+set(__QT_DEPLOY_TARGET_bookshop_FILE "/home/Ammar/bookshop/build/bookshop")
+set(__QT_DEPLOY_TARGET_bookshop_TYPE EXECUTABLE)
+set(__QT_DEPLOY_TARGET_bookshop_gui_FILE "/home/Ammar/bookshop/build/bookshop_gui")
+set(__QT_DEPLOY_TARGET_bookshop_gui_TYPE EXECUTABLE)

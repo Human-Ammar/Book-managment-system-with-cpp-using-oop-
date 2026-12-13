@@ -1,0 +1,3 @@
+# role|username|passwordHash
+Admin|admin|6414315067f66701
+Cashier|cashier|b584e2104911307f

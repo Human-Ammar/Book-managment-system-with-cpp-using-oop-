@@ -1,0 +1,5 @@
+# id|name|phone|email|orderIds(comma separated)
+1|Sara Hassan|01012345678|sara.hassan@example.com|1,5
+2|Omar Khaled|01198765432|omar.khaled@example.com|3,7
+3|Mona Adel|01234567890|mona.adel@example.com|4
+4|Youssef Ali||youssef.ali@example.com|

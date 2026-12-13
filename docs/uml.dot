@@ -1,0 +1,42 @@
+digraph UML {
+  rankdir=BT; fontname="Helvetica"; nodesep=0.45; ranksep=0.7;
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=9];
+
+  Book [label="{Book|- isbn : string\l- title : string\l- author : string\l- category : string\l- price : double\l- quantity : int\l|+ setPrice(double)\l+ setQuantity(int)\l+ addStock(int)\l+ reduceStock(int)\l+ isLowStock() : bool\l+ kind() : string \{virtual\}\l+ describe() : string \{virtual\}\l+ serialize() : string\l}"];
+  Textbook [label="{Textbook|- edition : int\l|+ kind() \{override\}\l+ describe() \{override\}\l}"];
+  Novel [label="{Novel|- genre : string\l|+ kind() \{override\}\l+ describe() \{override\}\l}"];
+  Textbook -> Book [arrowhead=empty]; Novel -> Book [arrowhead=empty];
+
+  Inventory [label="{Inventory|- books : map\<string, unique_ptr\<Book\>\>\l|+ add(Book)\l+ remove(isbn)\l+ find(isbn) : Book\&\l+ search(query, field)\l+ lowStock() : vector\l+ addStock(isbn, n)\l}"];
+  Inventory -> Book [dir=back, arrowtail=diamond, arrowhead=none, headlabel="  0..*", label="owns"];
+
+  Customer [label="{Customer|- id : int\l- name : string\l- phone : string\l- email : string\l- orderIds : vector\<int\>\l|+ setName() / setPhone() / setEmail()\l+ addPurchase(orderId)\l+ history()\l}"];
+
+  OrderItem [label="{OrderItem|- isbn, title : string\l- unitPrice : double\l- quantity : int\l|+ subtotal() : double\l}"];
+  Order [label="{Order|- id : int\l- customerId : int\l- cashier, timestamp : string\l|+ addItem(Book, qty)\l+ total() : double\l+ receipt() : string\l}"];
+  Order -> OrderItem [dir=back, arrowtail=diamond, arrowhead=none, headlabel="  1..*", label="composition"];
+  OrderItem -> Book [style=dashed, arrowhead=open, label="created from"];
+  Order -> Customer [style=dashed, arrowhead=open, label="placed by (id)"];
+
+  User [label="{\<\<abstract\>\>\nUser|- username : string\l- passwordHash : string\l|+ role() : string \{abstract\}\l+ can(Permission) : bool \{abstract\}\l+ checkPassword(string)\l+ changePassword(string)\l}"];
+  Admin [label="{Admin|+ can() : always true\l}"];
+  Cashier [label="{Cashier|+ can() : sales, customers,\l   catalog search only\l}"];
+  Admin -> User [arrowhead=empty]; Cashier -> User [arrowhead=empty];
+
+  StorageManager [label="{StorageManager|- dir : path\l|+ saveBooks / loadBooks\l+ saveCustomers / loadCustomers\l+ saveOrders / loadOrders\l+ saveUsers / loadUsers\l+ saveReceipt(Order)\l}"];
+
+  BookshopApp [label="{BookshopApp|- inventory : Inventory\l- customers : vector\<Customer\>\l- orders : vector\<Order\>\l- users : vector\<unique_ptr\<User\>\>\l- cart : vector\<CartLine\>\l|+ run() : int\l- inventoryMenu() / customersMenu()\l- salesMenu() / reportsMenu()\l- checkout()\l}", fillcolor="#EEF3FF"];
+  BookshopApp -> Inventory [dir=back, arrowtail=diamond, arrowhead=none]; BookshopApp -> Customer [dir=back, arrowtail=diamond, arrowhead=none];
+  BookshopApp -> Order [dir=back, arrowtail=diamond, arrowhead=none]; BookshopApp -> User [dir=back, arrowtail=diamond, arrowhead=none];
+  BookshopApp -> StorageManager [arrowhead=open, style=dashed, label="uses"];
+
+  MainWindow [label="{MainWindow (Qt GUI)|- inv_ : Inventory\l- customers_ : vector\<Customer\>\l- orders_ : vector\<Order\>\l- cart_ : vector\<CartLine\>\l- user_ : User*\l|+ login() : bool\l- addBook() / editBook() / deleteBook()\l- addToCart() / checkout()\l- refreshBooks() / refreshReports()\l}", fillcolor="#EEF3FF"];
+  MainWindow -> Inventory [dir=back, arrowtail=diamond, arrowhead=none];
+  MainWindow -> StorageManager [arrowhead=open, style=dashed, label="uses"];
+  MainWindow -> User [arrowhead=open, style=dashed, label="current user"];
+
+  BookshopException [label="{BookshopException|(extends std::runtime_error)}", fillcolor="#FFF3E0"];
+  Exc [label="{ValidationException (InvalidISBNException)\lInsufficientStockException\lRecordNotFoundException\lDuplicateRecordException\lAuthenticationException\lPermissionDeniedException\lStorageException}", fillcolor="#FFF3E0"];
+  Exc -> BookshopException [arrowhead=empty];
+}

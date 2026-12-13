@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/bookshop_gui.dir/link.d CMakeFiles/bookshop_gui.dir/src/gui_main.cpp.o CMakeFiles/bookshop_gui.dir/src/MainWindow.cpp.o -o bookshop_gui  /usr/lib64/libQt6Widgets.so.6.12.1 /usr/lib64/libQt6Gui.so.6.12.1 /usr/lib64/libGLX.so /usr/lib64/libOpenGL.so /usr/lib64/libQt6Core.so.6.12.1

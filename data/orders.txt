@@ -1,0 +1,25 @@
+# ORDER|id|customerId|customerName|cashier|timestamp   followed by   ITEM|isbn|title|unitPrice|qty
+ORDER|1|1|Sara Hassan|cashier|2026-12-08 10:15:22
+ITEM|9780132350884|Clean Code|37.99|1
+ITEM|9780135957059|The Pragmatic Programmer|44.00|1
+ORDER|2|0|Walk-in customer|cashier|2026-12-08 14:40:05
+ITEM|9780451524935|1984|9.99|2
+ITEM|9780743273565|The Great Gatsby|11.99|1
+ORDER|3|2|Omar Khaled|cashier|2026-12-09 11:05:41
+ITEM|9780262033848|Introduction to Algorithms|89.50|1
+ITEM|9780735211292|Atomic Habits|16.50|2
+ORDER|4|3|Mona Adel|cashier|2026-12-09 16:22:10
+ITEM|9780141439518|Pride and Prejudice|8.75|2
+ITEM|9780062315007|The Alchemist|13.25|1
+ORDER|5|1|Sara Hassan|cashier|2026-12-10 09:30:00
+ITEM|9780060850524|Sapiens|19.99|1
+ITEM|9780451524935|1984|9.99|1
+ITEM|9780735211292|Atomic Habits|16.50|1
+ORDER|6|0|Walk-in customer|cashier|2026-12-10 12:10:33
+ITEM|9781524755638|The Midnight Library|15.00|2
+ITEM|9780140283297|Of Mice and Men|9.25|1
+ORDER|7|2|Omar Khaled|cashier|2026-12-10 13:45:18
+ITEM|9780134685991|Effective Java|48.75|2
+ITEM|9780743273565|The Great Gatsby|11.99|2
+ORDER|8|0|Walk-in customer|admin|2026-12-13 15:18:46
+ITEM|9780321573513|Algorithms|72.25|1
