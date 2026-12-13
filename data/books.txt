@@ -1,5 +1,5 @@
 # kind|isbn|title|author|category|price|quantity|extra
-Novel|9780451524935|1984|George Orwell|Fiction|9.99|1200|Dystopian
+Novel|9780451524935|1984|George Orwell|Fiction|9.99|1199|Dystopian
 Textbook|9780321573513|Algorithms|Robert Sedgewick|Computer Science|72.25|99|4
 Book|9780735211292|Atomic Habits|James Clear|Self-Help|16.50|15|
 Textbook|9780132350884|Clean Code|Robert C. Martin|Programming|37.99|11|1
@@ -9,7 +9,7 @@ Novel|9780140283297|Of Mice and Men|John Steinbeck|Fiction|9.25|2|Classic
 Novel|9780141439518|Pride and Prejudice|Jane Austen|Fiction|8.75|5|Romance
 Book|9780060850524|Sapiens|Yuval Noah Harari|History|19.99|10|
 Novel|9780062315007|The Alchemist|Paulo Coelho|Fiction|13.25|13|Fable
-Textbook|9780134494166|The C++ Programming Language|Bjarne Stroustrup|Programming|64.90|5|4
+Textbook|9780134494166|The C++ Programming Language|Bjarne Stroustrup|Programming|64.90|4|4
 Novel|9780743273565|The Great Gatsby|F. Scott Fitzgerald|Fiction|11.99|17|Classic
 Book|9781524755638|The Midnight Library|Matt Haig|Fiction|15.00|15|
 Textbook|9780135957059|The Pragmatic Programmer|Hunt and Thomas|Programming|44.00|5|2
